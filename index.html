@@ -1,104 +1,56 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DaLat Trip Planner - Lịch Trình Đà Lạt Tự Động</title>
-  <style>
-    body { font-family: 'Segoe UI', sans-serif; background: #f0f4f1; color: #2c3e50; max-width: 720px; margin: 30px auto; padding: 20px; }
-    .card { background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-    h1 { color: #1b4332; text-align: center; margin-top: 0; }
-    .form-group { margin-bottom: 15px; }
-    label { display: block; font-weight: 600; margin-bottom: 6px; }
-    select, button { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 15px; }
-    button { background: #2d6a4f; color: white; font-weight: bold; border: none; cursor: pointer; margin-top: 10px; }
-    button:hover { background: #1b4332; }
-    .day-box { background: #e9f5ee; border-left: 5px solid #2d6a4f; padding: 15px; margin-top: 15px; border-radius: 6px; }
-    .day-title { font-weight: bold; font-size: 17px; color: #1b4332; margin-bottom: 8px; }
-    ul { margin: 0; padding-left: 20px; }
-    li { margin-bottom: 5px; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Điểm Check-in Đà Lạt</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="card">
-    <h1>🌲 DaLat Trip Planner</h1>
-    <div class="form-group">
-      <label>Số ngày đi:</label>
-      <select id="days">
-        <option value="2">2 Ngày 1 Đêm</option>
-        <option value="3" selected>3 Ngày 2 Đêm</option>
-        <option value="4">4 Ngày 3 Đêm</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>Ngân sách dự kiến:</label>
-      <select id="budget">
-        <option value="low">Tiết kiệm (Dưới 2 triệu)</option>
-        <option value="mid" selected>Trung bình (2 - 4 triệu)</option>
-        <option value="high">Thoải mái (Trên 4 triệu)</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>Sở thích chính:</label>
-      <select id="vibe">
-        <option value="food">Ăn uống & Khám phá ẩm thực</option>
-        <option value="checkin" selected>Săn mây & Check-in sống ảo</option>
-        <option value="chill">Nghỉ dưỡng & Cà phê rừng thông</option>
-      </select>
-    </div>
-    <button onclick="generatePlan()">Tạo Lịch Trình Tối Ưu</button>
-    <div id="result"></div>
-  </div>
 
-  <script>
-    const routes = [
-      {
-        zone: "Cung đường Cầu Đất - Trại Mát (Hướng Đông)",
-        checkin: ["04:30: Săn mây đồi chè Cầu Đất", "08:00: Vườn hồng treo gió & Cà phê Túi Mơ To", "14:00: Chùa Linh Phước (Chùa Ve Chai)", "17:00: Ngắm hoàng hôn tại Xóm Lèo"],
-        food: ["07:00: Bánh căn Nhà Chung", "11:30: Lẩu gà lá é Tao Ngộ", "15:00: Kem bơ Chạm", "19:00: Chợ đêm Đà Lạt & Bánh tráng nướng"],
-        chill: ["08:30: Đọc sách tại Cà phê Cheo Veooo", "12:00: Ăn trưa cơm niêu Hương Việt", "15:30: Ngắm rừng thông tại Dinh 1", "19:30: Nghe nhạc Acoustic buổi tối"]
-      },
-      {
-        zone: "Cung đường Hồ Tuyền Lâm - Đèo Prenn (Hướng Nam)",
-        checkin: ["08:00: Đường hầm Điêu Khắc & Hồ Vô Cực", "11:00: Thiền viện Trúc Lâm", "14:30: Thác Datanla (Trải nghiệm máng trượt)", "17:00: Chèo SUP ngắm hoàng hôn Hồ Tuyền Lâm"],
-        food: ["07:30: Bánh mì xíu mại Hoàng Diệu", "12:00: Gà nướng cơm lam Tam Nguyên", "16:00: Bánh ướt lòng gà Trang", "19:30: Lẩu bò Ba Toa Nhà Gỗ"],
-        chill: ["09:00: Cà phê bên hồ tại Đợi Một Người", "12:30: Nghỉ trưa resort ven Hồ Tuyền Lâm", "16:00: Dạo bộ rừng thông Tuyền Lâm", "19:00: BBQ ngoài trời trong tiết trời se lạnh"]
-      },
-      {
-        zone: "Cung đường Tà Nung - Cam Ly (Hướng Tây)",
-        checkin: ["08:00: Làng hoa Vạn Thành", "10:00: Cà phê Mê Linh Garden", "14:00: Thác Voi & Chùa Linh Ẩn", "16:30: Mongo Land / Puppy Farm"],
-        food: ["07:30: Phở thố đá Chu Gia", "12:00: Cơm lam thịt nướng Tà Nung", "16:00: Sữa đậu nành nóng Tăng Bạt Hổ", "19:00: Ốc bươu nhồi thịt 33"],
-        chill: ["09:00: Ngắm thung lũng tại Thúy Thuận Coffee", "12:30: Ăn trưa món chay thanh đạm", "15:30: Thưởng trà chiều tại Hoa Sơn Điền Trang", "19:30: Dạo quanh Hồ Xuân Hương ban đêm"]
-      },
-      {
-        zone: "Khu vực Trung Tâm - Langbiang (Hướng Bắc)",
-        checkin: ["08:00: Đỉnh Langbiang (Đi xe Jeep)", "11:30: Phân viện Sinh học Đà Lạt", "14:30: Nhà thờ Con Gà & Quảng trường Lâm Viên", "16:30: Ga Đà Lạt cổ kính"],
-        food: ["07:30: Bún bò thố đá", "12:00: Nem nướng Bà Hùng", "15:30: Chè hé & Bánh su kem", "19:00: Nướng ngói Cu Đức"],
-        chill: ["08:30: Cà phê Tùng (Nét hoài cổ Đà Lạt)", "11:30: Dạo vườn hoa Thành phố", "15:00: Cà phê Bình Minh Ơi", "19:30: Thưởng thức rượu vang Đà Lạt"]
-      }
-    ];
+    <header>
+        <h1>📍 Điểm Check-in Đà Lạt</h1>
+        <nav>
+            <a href="index.html">Trang chủ</a>
+            <a href="checkin.html">Điểm Check-in</a>
+        </nav>
+    </header>
 
-    function generatePlan() {
-      const days = parseInt(document.getElementById('days').value);
-      const budget = document.getElementById('budget').value;
-      const vibe = document.getElementById('vibe').value;
-      const budgetText = budget === 'low' ? '~500k/ngày' : budget === 'mid' ? '~1 triệu/ngày' : '~2 triệu+/ngày';
-      
-      let html = `<p><strong>💰 Chi phí ước tính:</strong> ${budgetText} (Đã tối ưu các điểm nằm trên cùng một cung đường để không phải chạy ngược đường).</p>`;
-      
-      for (let i = 0; i < days; i++) {
-        const dayRoute = routes[i];
-        html += `
-          <div class="day-box">
-            <div class="day-title">Ngày ${i + 1}: ${dayRoute.zone}</div>
-            <ul>
-              ${dayRoute[vibe].map(item => `<li>${item}</li>`).join('')}
-            </ul>
-          </div>
-        `;
-      }
-      document.getElementById('result').innerHTML = html;
-    }
-  </script>
+    <main>
+        <div class="grid">
+            <div class="box">
+                <span class="tag">Săn mây</span>
+                <h3>Đồi Chè Cầu Đất</h3>
+                <p>Ngắm bình minh trên đồi chè xanh mướt và biển mây bồng bềnh.</p>
+                <a class="btn" href="https://google.com" target="_blank">Xem bản đồ →</a>
+            </div>
+
+            <div class="box">
+                <span class="tag">Cà phê</span>
+                <h3>Tiệm Cà Phê Túi Mơ To</h3>
+                <p>Không gian sân vườn cúc họa mi nhìn thẳng ra thung lũng.</p>
+                <a class="btn" href="https://google.com" target="_blank">Xem bản đồ →</a>
+            </div>
+
+            <div class="box">
+                <span class="tag">Hoàng hôn</span>
+                <h3>Xóm Lèo (Trại Mát)</h3>
+                <p>Điểm ngắm hoàng hôn và thung lũng nhà lồng lên đèn buổi tối.</p>
+                <a class="btn" href="https://google.com" target="_blank">Xem bản đồ →</a>
+            </div>
+
+            <div class="box">
+                <span class="tag">Trung tâm</span>
+                <h3>Quảng Trường Lâm Viên</h3>
+                <p>Check-in cùng biểu tượng nụ hoa Atiso bên bờ Hồ Xuân Hương.</p>
+                <a class="btn" href="https://google.com" target="_blank">Xem bản đồ →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Dự án nhóm 3 thành viên • Hosted on GitHub Pages</p>
+    </footer>
+
 </body>
 </html>
